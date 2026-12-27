@@ -9,7 +9,7 @@ import FavoritesPage from "./pages/FavoritesPage";
 export default function App() {
   return (
     <FavoritesProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <div className="min-h-screen bg-[#060b16] text-slate-100">
           <Header />
           <Routes>
