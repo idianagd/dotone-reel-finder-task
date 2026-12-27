@@ -3,11 +3,9 @@ import babel from "@rolldown/plugin-babel";
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
-const base = process.env.VITE_BASE || "/";
-
 // https://vite.dev/config/
 export default defineConfig({
-  base,
+  base: "/dotone-reel-finder-task/",
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: "serve",
