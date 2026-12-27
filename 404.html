@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting...</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var pathSegments = l.pathname.split("/").filter(Boolean);
+        var isGithubIo = l.hostname.endsWith(".github.io");
+        var baseSegment = isGithubIo ? pathSegments[0] : "";
+        var basePath = baseSegment ? "/" + baseSegment + "/" : "/";
+        var routePath = baseSegment
+          ? "/" + pathSegments.slice(1).join("/")
+          : l.pathname;
+        var search = l.search ? l.search.slice(1).replace(/&/g, "~and~") : "";
+        var redirectUrl =
+          l.protocol +
+          "//" +
+          l.host +
+          basePath +
+          "?/" +
+          routePath.replace(/^\//, "") +
+          (search ? "&" + search : "") +
+          l.hash;
+        l.replace(redirectUrl);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
